@@ -1476,3 +1476,13 @@ body { padding-bottom: 0 !important; }
   .foot-grid > .foot-nav, .foot-grid > .foot-addr,
   .foot-grid > .foot-nav:nth-child(n) { grid-column: auto !important; }
 }
+
+/* v69: article pages (about, terms, cms, blog) use the same full width as the sections below */
+.article { max-width: none; margin: 0; }
+.article .fig { margin: 0 0 40px; }
+.article .fig img { width: 100%; height: auto; max-height: 560px; object-fit: cover; }
+.article .prose { max-width: none; }
+.article .prose h3 { font-size: 28px; font-weight: 500; margin: 36px 0 14px; }
+.article .prose ul { columns: 2; column-gap: 48px; }
+.article .prose ul li { break-inside: avoid; text-align: left; }
+@media (max-width: 700px) { .article .prose ul { columns: 1; } .article .fig img { max-height: 320px; } }
