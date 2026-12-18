@@ -171,6 +171,15 @@
     window.addEventListener('scroll', spy, { passive: true }); spy();
   }
 
+
+  /* FAQ accordion: one answer open at a time */
+  $$('.faq details').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (!d.open) return;
+      $$('.faq details', d.parentNode).forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+
   /* itinerary: opening one day closes the others; "Expand all" still opens everything */
   var allBusy = false;
   $$('.itin details').forEach(function (d) {
@@ -224,4 +233,19 @@
     if (location.protocol !== 'file:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') checkRates();
     form.addEventListener('submit', calc);
   }
+})();
+
+/* Google Maps embeds do not refit after a resize (rotation, device change): reload them once the size settles. */
+(function () {
+  var frames = document.querySelectorAll('.map iframe');
+  if (!frames.length) return;
+  var w = window.innerWidth, t;
+  window.addEventListener('resize', function () {
+    clearTimeout(t);
+    t = setTimeout(function () {
+      if (Math.abs(window.innerWidth - w) < 40) return;
+      w = window.innerWidth;
+      frames.forEach(function (f) { var s = f.getAttribute('src'); f.setAttribute('src', s); });
+    }, 400);
+  });
 })();
