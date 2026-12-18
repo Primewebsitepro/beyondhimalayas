@@ -1469,3 +1469,10 @@ body { padding-bottom: 0 !important; }
   .foot-grid > .foot-nav, .foot-grid > .foot-addr { grid-column: auto !important; }
   .foot-grid > .foot-addr { grid-column: 1 / -1 !important; }
 }
+
+/* v68: footer columns share the width equally */
+@media (min-width: 1101px) {
+  .foot-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(28px, 3vw, 56px); }
+  .foot-grid > .foot-nav, .foot-grid > .foot-addr,
+  .foot-grid > .foot-nav:nth-child(n) { grid-column: auto !important; }
+}
