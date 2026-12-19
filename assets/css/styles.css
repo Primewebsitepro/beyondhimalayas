@@ -1512,3 +1512,57 @@ body { padding-bottom: 0 !important; }
 @media (max-width: 700px) { .page-hero .page-sub, .hero-grid .page-sub { font-size: 16px; line-height: 1.5; } }
 .page-hero::after { background: linear-gradient(to top, rgba(10,16,40,.88) 0%, rgba(10,16,40,.62) 42%, rgba(10,16,40,.3) 72%, rgba(10,16,40,.45) 100%); }
 .page-hero h1, .page-hero .page-sub { text-shadow: 0 1px 18px rgba(8,12,32,.45); }
+
+/* v73: banner content sits at the bottom-left */
+.page-hero { align-items: flex-end !important; justify-content: flex-start; text-align: left; }
+.page-hero .wrap, .page-hero--inner .wrap { width: 100%; padding-top: 150px !important; padding-bottom: 56px !important; }
+.page-hero:has(+ .factbar) .wrap { padding-bottom: 112px !important; }
+.page-hero .hero-copy, .page-hero h1, .page-hero .page-sub, .page-hero .crumbs { text-align: left; align-self: flex-start; }
+@media (max-width: 900px) {
+  .page-hero .wrap, .page-hero--inner .wrap { padding-top: 120px !important; padding-bottom: 40px !important; }
+  .page-hero:has(+ .factbar) .wrap { padding-bottom: 104px !important; }
+}
+
+/* v74: contact page: info cards on top, form left, map right */
+.contact-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 8px; }
+.ci { display: flex; gap: 20px; align-items: flex-start; background: #fff; border: 1px solid var(--rule); padding: 28px; }
+.ci-ic { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; }
+.ci-ic svg { width: 22px; height: 22px; }
+.ci h3 { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--red); font-weight: 600; margin-bottom: 8px; }
+.ci a, .ci p { font-size: 18px; line-height: 1.55; color: var(--navy); text-align: left; overflow-wrap: anywhere; }
+.ci a:hover { color: var(--red); }
+.ci strong { font-weight: 500; }
+.contact-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: stretch; }
+.contact-split .form-card { max-width: none; margin: 0; }
+.contact-split .map { max-width: none; margin: 0; min-height: 560px; position: relative; }
+.contact-split .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 1px solid var(--rule); }
+@media (max-width: 1000px) {
+  .contact-cards { grid-template-columns: 1fr; }
+  .contact-split { grid-template-columns: 1fr; gap: 36px; }
+  .contact-split .map { min-height: 340px; width: 100%; margin: 0; }
+}
+@media (max-width: 700px) {
+  .blk.inner-blk:has(.contact-split) > .wrap, .blk.inner-blk:has(.contact-cards) > .wrap { padding-inline: 20px; }
+  .ci { padding: 22px; }
+  .contact-split .form-card { border: 0; padding: 0; background: transparent; }
+}
+.ci { align-items: center; }
+
+/* v75: no breadcrumb in banners; content (and form) sit flush at the bottom of the banner */
+.page-hero .crumbs { display: none !important; }
+.page-hero .wrap, .page-hero--inner .wrap { padding-top: 130px !important; padding-bottom: 44px !important; }
+.hero-grid { align-items: end !important; }
+.hero-grid .hero-copy, .page-hero .hero-copy { padding-bottom: 0 !important; margin-bottom: 0; }
+.page-hero .hero-copy > :last-child { margin-bottom: 0; }
+@media (max-width: 900px) { .page-hero .wrap, .page-hero--inner .wrap { padding-top: 110px !important; padding-bottom: 32px !important; } }
+.page-hero:has(+ .factbar) .wrap { padding-bottom: 104px !important; }
+
+/* v76: banner copy is bottom-aligned, also next to the enquiry form */
+.page-hero .hero-copy { align-self: end !important; }
+.page-hero .hero-grid { align-items: end !important; }
+.page-hero .hero-grid .hero-form, .page-hero .hero-grid aside { align-self: end; }
+.page-hero .hero-grid .wrap, .page-hero .wrap.hero-grid { padding-top: 150px !important; }
+
+/* v77: only the homepage hero is full screen */
+.hero.screen { min-height: 100vh !important; min-height: 100svh !important; }
+@media (max-width: 900px) { .hero.screen { min-height: 100svh !important; } }
