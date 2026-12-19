@@ -1486,3 +1486,29 @@ body { padding-bottom: 0 !important; }
 .article .prose ul { columns: 2; column-gap: 48px; }
 .article .prose ul li { break-inside: avoid; text-align: left; }
 @media (max-width: 700px) { .article .prose ul { columns: 1; } .article .fig img { max-height: 320px; } }
+
+/* v70: /tour-category index: full-width title + intro, clean cards with proper padding */
+.cat-index-h { margin-bottom: 18px; }
+.lead-prose, .blk .lead-prose { max-width: none !important; margin-bottom: 36px; }
+.lead-prose p { text-align: left; }
+.cat-grid { gap: 28px; margin-top: 8px; align-items: stretch; }
+.cat-card { border: 1px solid var(--rule); background: #fff; height: 100%; }
+.cat-card .pic { aspect-ratio: 3 / 2; }
+.cat-body { padding: 26px 28px 28px !important; gap: 12px; flex: 1; }
+.cat-body h3 { white-space: normal !important; font-size: 24px; line-height: 1.2; }
+.cat-body p { display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important; text-align: left !important; font-size: 18px; line-height: 1.6; }
+.cat-body .arrow-link { margin-top: auto; padding-top: 8px; }
+
+/* v71: every banner is 80% of the viewport height */
+.page-hero, .page-hero--inner, .page-hero:has(+ .factbar), .hero.screen { min-height: 80vh !important; min-height: 80svh !important; }
+@media (max-width: 900px) {
+  .page-hero, .page-hero--inner, .page-hero:has(+ .factbar), .hero.screen { min-height: 80svh !important; }
+}
+.page-hero .page-sub { font-size: 18px; line-height: 1.5; max-width: 62ch; text-align: left; }
+
+/* v72: 40-50 word banner subtitle */
+.page-hero .page-sub { max-width: 78ch; font-size: 18px; line-height: 1.55; margin-top: 18px; }
+.hero-grid .page-sub { max-width: 56ch; font-size: 17px; }
+@media (max-width: 700px) { .page-hero .page-sub, .hero-grid .page-sub { font-size: 16px; line-height: 1.5; } }
+.page-hero::after { background: linear-gradient(to top, rgba(10,16,40,.88) 0%, rgba(10,16,40,.62) 42%, rgba(10,16,40,.3) 72%, rgba(10,16,40,.45) 100%); }
+.page-hero h1, .page-hero .page-sub { text-shadow: 0 1px 18px rgba(8,12,32,.45); }
