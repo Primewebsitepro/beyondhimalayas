@@ -197,41 +197,17 @@
     setTimeout(function () { allBusy = false; }, 80);
   });
 
-  /* booking box: same endpoint and field names as the current site's /packages/booking form */
+  /* booking box: same endpoint and field names as the current site's /packages/booking form (no prices shown) */
   var form = $('#myForm');
   if (form) {
-    var perPerson = parseFloat(form.getAttribute('data-price')) || 0;
-    var dateIn = $('#date_picker'), dateOut = $('#date_from'), pce1 = $('#pce1'), pce2 = $('#pce2'), pce3 = $('#pce3');
-    var totalEl = $('#total_view'), totalIn = $('#total_price'), err = $('#booking_price_error'), submit = $('#book_now_button');
-    var fmt = function (n) { return n.toLocaleString('en-IN'); };
+    var dateIn = $('#date_picker'), dateOut = $('#date_from');
     function pad(n) { return ('0' + n).slice(-2); }
     function toDMY(v) { var p = v.split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : v; }
     if (dateIn && !dateIn.value) { var d = new Date(); dateIn.value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); dateIn.min = dateIn.value; }
-    function calc() {
-      if (dateOut && dateIn) dateOut.value = toDMY(dateIn.value);
-      var total = perPerson * (parseInt(pce1.value, 10) || 1);
-      if (totalEl) totalEl.textContent = total ? '₹' + fmt(total) : '—';
-      if (totalIn) totalIn.value = total || '';
-    }
-    [dateIn, pce1, pce2, pce3].forEach(function (el) { if (el) el.addEventListener('change', calc); });
-    calc();
-    // ask the server for rates on the chosen date (same call the current site makes)
-    function checkRates() {
-      var xhr = new XMLHttpRequest();
-      xhr.open('POST', form.getAttribute('data-rates'));
-      xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-      xhr.onload = function () {
-        if (xhr.status !== 200) return;
-        var r; try { r = JSON.parse(xhr.responseText); } catch (e) { return; }
-        var none = (r === '' || (Array.isArray(r) && !r.length));
-        if (err) { err.style.display = none ? 'block' : 'none'; }
-        if (submit) submit.style.display = none ? 'none' : '';
-      };
-      xhr.send('type_id=' + encodeURIComponent(form.getAttribute('data-type')) + '&dep_date=' + encodeURIComponent(dateOut.value));
-    }
-    if (dateIn) dateIn.addEventListener('change', checkRates);
-    if (location.protocol !== 'file:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') checkRates();
-    form.addEventListener('submit', calc);
+    function sync() { if (dateOut && dateIn) dateOut.value = toDMY(dateIn.value); }
+    if (dateIn) dateIn.addEventListener('change', sync);
+    sync();
+    form.addEventListener('submit', sync);
   }
 })();
 
@@ -247,5 +223,19 @@
       w = window.innerWidth;
       frames.forEach(function (f) { var s = f.getAttribute('src'); f.setAttribute('src', s); });
     }, 400);
+  });
+})();
+
+/* Travel trade enquiry: opens the visitor's email app with the details filled in. */
+(function () {
+  var f = document.getElementById('tt-form');
+  if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    var kinds = Array.prototype.map.call(f.querySelectorAll('input[name="partnership"]:checked'), function (c) { return c.value; }).join(', ');
+    var body = 'Full name: ' + v('tt-name') + '\nCompany name: ' + v('tt-company') + '\nBusiness email: ' + v('tt-email') + '\nCountry: ' + v('tt-country') +
+      '\nNature of partnership: ' + kinds + '\n\nRequirements:\n' + v('tt-msg');
+    window.location.href = 'mailto:travel@beyondhimalaya.com?subject=' + encodeURIComponent('Travel trade partnership enquiry') + '&body=' + encodeURIComponent(body);
   });
 })();
