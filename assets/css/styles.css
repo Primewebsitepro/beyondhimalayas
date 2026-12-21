@@ -1,5 +1,8 @@
 /* Beyond Himalayas — redesign. Palette is the existing site palette; type is General Sans. */
-@import url('../fonts/general-sans.css');
+@font-face{font-family:'General Sans';src:url('../fonts/GeneralSans-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'General Sans';src:url('../fonts/GeneralSans-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'General Sans';src:url('../fonts/GeneralSans-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'General Sans';src:url('../fonts/GeneralSans-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
 
 :root {
   --navy: #1d2a5a;
@@ -1639,7 +1642,7 @@ body { padding-bottom: 0 !important; }
 .tt-form .fld-act .btn { width: 100%; justify-content: center; text-align: center; }
 
 /* v80: footer with 4 equal columns + Recognised & Supported; Signature trips dropdown; slimmer CTA strip and tagline marquee */
-@media (min-width: 1101px) { .foot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1101px) { .foot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .foot-recog { border-top: 1px solid rgba(255,255,255,.12); padding: 34px 0 38px; text-align: center; }
 .foot-recog h4 { font-size: 15px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.7); margin: 0 0 20px; }
 .recog-logos { display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; }
@@ -1708,3 +1711,6 @@ body { padding-bottom: 0 !important; }
   .home .xc .xc-body p { font-size: 16px; line-height: 1.55; text-align: left; }
 }
 @media (min-width: 701px) and (max-width: 1100px) { .home .xgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+
+/* v84: footer column titles are labels, not headings (keeps the heading outline clean) */
+.site-footer .foot-title { color: var(--white); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; margin: 0 0 22px; line-height: 1.3; }

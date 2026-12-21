@@ -239,3 +239,16 @@
     window.location.href = 'mailto:travel@beyondhimalaya.com?subject=' + encodeURIComponent('Travel trade partnership enquiry') + '&body=' + encodeURIComponent(body);
   });
 })();
+
+/* lead tracking: sends GA4 / Google Ads events for calls, emails, WhatsApp chats and form submits (only when gtag is on the page) */
+(function () {
+  function ev(name, label) { if (typeof window.gtag === "function") window.gtag("event", name, { event_category: "lead", event_label: label }); }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+    var h = a.getAttribute("href") || "";
+    if (h.indexOf("tel:") === 0) ev("click_to_call", h);
+    else if (h.indexOf("mailto:") === 0) ev("click_email", h);
+    else if (h.indexOf("wa.me") > -1) ev("click_whatsapp", h);
+  }, true);
+  document.addEventListener("submit", function (e) { var f = e.target; ev("generate_lead", (f && f.getAttribute("action")) || location.pathname); }, true);
+})();
